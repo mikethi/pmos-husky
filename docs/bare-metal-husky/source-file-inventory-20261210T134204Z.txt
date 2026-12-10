@@ -1,0 +1,10 @@
+./bare-metal-zuma.dts
+./device-google-husky/APKBUILD
+./device-google-husky/deviceinfo
+./docs/bare-metal-husky/husky-memory-map-proposal.dtsi
+./linux-google-husky/APKBUILD
+./target-choice-backup-20261207T150209Z/APKBUILD
+./u-boot-google-husky/APKBUILD
+./u-boot-google-husky/Kconfig
+./u-boot-google-husky/Makefile
+./u-boot-google-husky/husky_defconfig

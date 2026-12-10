@@ -1,0 +1,62 @@
+
+===== VERIFY CURRENT STATE =====
+
+===== LOCATE THE CORRECT TARGET SELECT CHOICE =====
+Target select choice: 622-2267
+TARGET_HUSKY:         1623
+TARGET_HIKEY:         1630
+
+===== VERIFY BOARD PATCH =====
+Preparing worktree (detached HEAD 3257d2b37be)
+Updating files:  11% (4538/39249)Updating files:  12% (4710/39249)Updating files:  13% (5103/39249)Updating files:  14% (5495/39249)Updating files:  15% (5888/39249)Updating files:  16% (6280/39249)Updating files:  17% (6673/39249)Updating files:  18% (7065/39249)Updating files:  19% (7458/39249)Updating files:  19% (7717/39249)Updating files:  20% (7850/39249)Updating files:  21% (8243/39249)Updating files:  22% (8635/39249)Updating files:  22% (8755/39249)Updating files:  23% (9028/39249)Updating files:  24% (9420/39249)Updating files:  25% (9813/39249)Updating files:  26% (10205/39249)Updating files:  26% (10353/39249)Updating files:  27% (10598/39249)Updating files:  28% (10990/39249)Updating files:  29% (11383/39249)Updating files:  30% (11775/39249)Updating files:  31% (12168/39249)Updating files:  32% (12560/39249)Updating files:  33% (12953/39249)Updating files:  34% (13345/39249)Updating files:  34% (13353/39249)Updating files:  35% (13738/39249)Updating files:  36% (14130/39249)Updating files:  37% (14523/39249)Updating files:  38% (14915/39249)Updating files:  39% (15308/39249)Updating files:  40% (15700/39249)Updating files:  41% (16093/39249)Updating files:  42% (16485/39249)Updating files:  42% (16825/39249)Updating files:  43% (16878/39249)Updating files:  44% (17270/39249)Updating files:  45% (17663/39249)Updating files:  46% (18055/39249)Updating files:  47% (18448/39249)Updating files:  48% (18840/39249)Updating files:  49% (19233/39249)Updating files:  50% (19625/39249)Updating files:  51% (20017/39249)Updating files:  52% (20410/39249)Updating files:  53% (20802/39249)Updating files:  53% (21191/39249)Updating files:  54% (21195/39249)Updating files:  55% (21587/39249)Updating files:  56% (21980/39249)Updating files:  57% (22372/39249)Updating files:  58% (22765/39249)Updating files:  59% (23157/39249)Updating files:  60% (23550/39249)Updating files:  61% (23942/39249)Updating files:  62% (24335/39249)Updating files:  63% (24727/39249)Updating files:  64% (25120/39249)Updating files:  65% (25512/39249)Updating files:  66% (25905/39249)Updating files:  67% (26297/39249)Updating files:  68% (26690/39249)Updating files:  69% (27082/39249)Updating files:  69% (27468/39249)Updating files:  70% (27475/39249)Updating files:  71% (27867/39249)Updating files:  72% (28260/39249)Updating files:  73% (28652/39249)Updating files:  74% (29045/39249)Updating files:  75% (29437/39249)Updating files:  76% (29830/39249)Updating files:  77% (30222/39249)Updating files:  78% (30615/39249)Updating files:  79% (31007/39249)Updating files:  79% (31048/39249)Updating files:  80% (31400/39249)Updating files:  81% (31792/39249)Updating files:  82% (32185/39249)Updating files:  83% (32577/39249)Updating files:  84% (32970/39249)Updating files:  85% (33362/39249)Updating files:  86% (33755/39249)Updating files:  87% (34147/39249)Updating files:  87% (34302/39249)Updating files:  88% (34540/39249)Updating files:  89% (34932/39249)Updating files:  90% (35325/39249)Updating files:  91% (35717/39249)Updating files:  92% (36110/39249)Updating files:  92% (36278/39249)Updating files:  93% (36502/39249)Updating files:  94% (36895/39249)Updating files:  95% (37287/39249)Updating files:  96% (37680/39249)Updating files:  97% (38072/39249)Updating files:  98% (38465/39249)Updating files:  99% (38857/39249)Updating files:  99% (38953/39249)Updating files: 100% (39249/39249)Updating files: 100% (39249/39249), done.
+HEAD is now at 3257d2b37be MAINTAINERS: Add an entry for Firmware Handoff and bloblist
+Patch applies cleanly.
+
+===== UPDATE APKBUILD CHECKSUM =====
+Updated SHA512: 99b05261de418fc5c8712a72ddfd171054d947ea1b9488c3e893d203f9a6426fb2c18efa53c2391a7c936382544df410db5ed7397a4c7afc67cf62b119cd2c77
+
+===== FRESH HUSKY DEFCONFIG =====
+make: Entering directory '/home/builder/uboot-husky-validation-20261207T144414Z/u-boot'
+  HOSTCC  scripts/basic/fixdep
+  GEN     Makefile
+  HOSTCC  scripts/kconfig/conf.o
+  YACC    scripts/kconfig/zconf.tab.[ch]
+  LEX     scripts/kconfig/zconf.lex.c
+  HOSTCC  scripts/kconfig/zconf.tab.o
+  HOSTLD  scripts/kconfig/conf
+#
+# configuration written to .config
+#
+make: Leaving directory '/home/builder/uboot-husky-validation-20261207T144414Z/u-boot'
+
+===== CONFIGURATION RESULT =====
+CONFIG_SYS_VENDOR="google"
+CONFIG_SYS_BOARD="husky"
+CONFIG_SYS_CONFIG_NAME="husky"
+CONFIG_ARM64=y
+CONFIG_TARGET_HUSKY=y
+CONFIG_NR_DRAM_BANKS=2
+
+===== FINAL LOCAL STATUS =====
+ M README.md
+ M bare-metal-zuma.dts
+ M u-boot-google-husky/APKBUILD
+ M u-boot-google-husky/USAGE.md
+ M u-boot-google-husky/husky.h
+ M u-boot-google-husky/husky_defconfig
+ M uboothusky.cfg
+?? target-choice-backup-20261207T150209Z/
+?? target-choice-finish-20261207T150321Z.txt
+?? target-choice-repair-20261207T150209Z.txt
+?? u-boot-google-husky/0001-arm-add-google-husky-board.patch
+?? u-boot-google-husky/Kconfig
+?? u-boot-google-husky/Makefile
+?? u-boot-google-husky/husky.c
+
+PASS: Husky is in the Target select choice.
+PASS: Fresh defconfig selects Husky, not HiKey.
+PASS: Board patch applies to pinned upstream.
+PASS: APKBUILD patch checksum verified.
+No compilation, staging, commit, push, upload, or device operation.
+Config: /home/builder/husky-target-choice-config-20261207T150321Z
+Log: /home/builder/pmos-husky-local/pmos-husky/target-choice-finish-20261207T150321Z.txt

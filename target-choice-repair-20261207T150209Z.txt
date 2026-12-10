@@ -1,0 +1,18 @@
+
+===== SAFETY AND BASELINE =====
+Repository branch: analysis/husky-dram-map-implementation
+Repository HEAD:   eda1fc4261ad6b2d16602898d51c5128db665c7a
+U-Boot HEAD:       3257d2b37be49c8570b31c0f56adfef15671f76b
+No staged changes detected.
+Backup: /home/builder/pmos-husky-local/pmos-husky/target-choice-backup-20261207T150209Z
+
+===== VERIFY EXPECTED KCONFIG STRUCTURE =====
+
+===== MOVE HUSKY TARGET INTO ARM TARGET CHOICE =====
+
+===== VERIFY SYMBOL PLACEMENT =====
+Target choice begins: 418
+Husky target line:    1623
+HiKey target line:    1630
+Target choice ends:   443
+ERROR: Husky target is not inside the ARM target choice.

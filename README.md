@@ -189,10 +189,21 @@ These files are downstream interpretation or scaffolding, not canonical hardware
 - `zuma_first_stage_skeleton.c`
 - `zuma_first_stage.ld`
 
-## U-Boot integration scaffold for Husky
+## U-Boot integration for Husky
 
-This repository now ships a dedicated `u-boot-google-husky` package scaffold.
+The `u-boot-google-husky` package now contains a board-specific memory-map
+implementation, not only a header and defconfig.
 
-- `uboothusky.cfg` remains the source board config artifact.
-- `u-boot-google-husky/husky.h` mirrors that artifact in U-Boot header form.
-- `device-google-husky/APKBUILD` now depends on `u-boot-google-husky` so the device package includes the Husky U-Boot config payload.
+- `u-boot-google-husky/husky.c` supplies `dram_init()` and
+  `dram_init_banksize()` for the two usable DRAM banks.
+- `ft_board_setup()` passes the same split memory map to the kernel FDT.
+- `husky_defconfig` selects the Husky target and enables top-bank relocation.
+- `0001-arm-add-google-husky-board.patch` registers the board Kconfig.
+- `bare-metal-zuma.dts` describes the canonical 2 GiB map with the
+  `0x88800000-0x92800000` interval excluded.
+- The Fastboot buffer is placed in usable bank 1 at `0x93000000`.
+
+This remains a memory-map and handoff implementation. It does not initialize
+Tensor G3 LPDDR or provide complete clock, pinmux, UART, UFS, or USB bring-up.
+The 160 MiB carve-out size is an arithmetic reconciliation of the observed
+base and endpoint; ABL runtime size confirmation remains outstanding.

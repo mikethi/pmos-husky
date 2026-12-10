@@ -1,0 +1,57 @@
+Timestamp: 20261210T135127Z
+Repository: /home/builder/pmos-husky-local/pmos-husky
+Branch: analysis/husky-dram-map-implementation
+HEAD: eda1fc4261ad6b2d16602898d51c5128db665c7a
+
+===== STATUS =====
+## analysis/husky-dram-map-implementation
+ M README.md
+ M bare-metal-zuma.dts
+ M u-boot-google-husky/APKBUILD
+ M u-boot-google-husky/USAGE.md
+ M u-boot-google-husky/husky.h
+ M u-boot-google-husky/husky_defconfig
+ M uboothusky.cfg
+?? .local-backups/
+?? docs/
+?? target-choice-backup-20261207T150209Z/
+?? target-choice-finish-20261207T150321Z.txt
+?? target-choice-repair-20261207T150209Z.txt
+?? u-boot-google-husky/0001-arm-add-google-husky-board.patch
+?? u-boot-google-husky/Kconfig
+?? u-boot-google-husky/Makefile
+?? u-boot-google-husky/husky.c
+
+===== DIFF STAT =====
+ README.md                           |  25 +++++---
+ bare-metal-zuma.dts                 |   8 ++-
+ u-boot-google-husky/APKBUILD        |  39 ++++++++----
+ u-boot-google-husky/USAGE.md        | 114 ++++++++++++++++++++++++------------
+ u-boot-google-husky/husky.h         |  81 +++++++++++++++++++++----
+ u-boot-google-husky/husky_defconfig |  41 ++++++-------
+ uboothusky.cfg                      |  81 +++++++++++++++++++++----
+ 7 files changed, 281 insertions(+), 108 deletions(-)
+
+===== DIFF CHECK =====
+
+===== REFERENCE TARGETS =====
+device-google-husky/APKBUILD
+device-google-husky/deviceinfo
+device-google-husky/modules-initfs
+docs/bare-metal-husky/DRAM-MAP.md
+docs/bare-metal-husky/IMPLEMENTATION-PLAN.md
+docs/bare-metal-husky/OMARCHY-BAREMETAL-PORT-20261210T135127Z.md
+docs/bare-metal-husky/PORT-INVENTORY-20261210T135127Z.txt
+docs/bare-metal-husky/REFERENCE-PRS.md
+docs/bare-metal-husky/SHA256SUMS-20261210T134204Z.txt
+docs/bare-metal-husky/UFS-BAREMETAL-PLAN.md
+docs/bare-metal-husky/husky-memory-map-proposal.dtsi
+docs/bare-metal-husky/source-file-inventory-20261210T134204Z.txt
+u-boot-google-husky/0001-arm-add-google-husky-board.patch
+u-boot-google-husky/APKBUILD
+u-boot-google-husky/Kconfig
+u-boot-google-husky/Makefile
+u-boot-google-husky/USAGE.md
+u-boot-google-husky/husky.c
+u-boot-google-husky/husky.h
+u-boot-google-husky/husky_defconfig

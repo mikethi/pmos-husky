@@ -1,0 +1,6 @@
+4114d298725e9634c4ef66e049b0eb0c8482fd9af767fd0cbb624f6a4ac5ea63  /home/builder/pmos-husky-local/pmos-husky/docs/bare-metal-husky/DRAM-MAP.md
+b0adcd4dba3a61e87ff21cd547cfabdaa97cb3c208d0809570ae6031fecf8d13  /home/builder/pmos-husky-local/pmos-husky/docs/bare-metal-husky/IMPLEMENTATION-PLAN.md
+2ccf07570dbd2c0c433f735efd4d95575eaaf01b83ffc767f59f5d8b12de8e01  /home/builder/pmos-husky-local/pmos-husky/docs/bare-metal-husky/REFERENCE-PRS.md
+45b37e341a27ca08fba8fecf8900a3ff8d1370a7db56194ff0b90f4d58fc6aff  /home/builder/pmos-husky-local/pmos-husky/docs/bare-metal-husky/UFS-BAREMETAL-PLAN.md
+083de0597ae50454260b864cfcb6c3ec35b2bc78e7a8f18f5b2f1444679e86a1  /home/builder/pmos-husky-local/pmos-husky/docs/bare-metal-husky/husky-memory-map-proposal.dtsi
+381f775be90dc289b76ee47ed938830a661b2ad0e12fbe0abd56a386c3277b3e  /home/builder/pmos-husky-local/pmos-husky/docs/bare-metal-husky/source-file-inventory-20261210T134204Z.txt

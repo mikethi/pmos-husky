@@ -789,10 +789,14 @@
 		enable-active-high;
 	};
 
-	// Physical RAM — Zuma base: 2GB at 0x80000000
+	// Physical RAM: 2 GiB total, split around the secure/firmware carve-out.
+	// Bank 0: 0x80000000-0x88800000 (136 MiB).
+	// Excluded: 0x88800000-0x92800000 (160 MiB).
+	// Bank 1: 0x92800000-0x100000000 (1752 MiB).
 	memory@80000000 {
 		device_type = "memory";
-		reg = <0x00 0x80000000 0x80000000>;
+		reg = <0x00 0x80000000 0x08800000
+		       0x00 0x92800000 0x6d800000>;
 	};
 
 	// Boot console and kernel command line

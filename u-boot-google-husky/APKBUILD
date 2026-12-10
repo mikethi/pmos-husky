@@ -1,11 +1,9 @@
-# Reference: <https://postmarketos.org/devicepkg>
-# U-Boot board config for Google Pixel 8 Pro (husky, Tensor G3 / Zuma SoC).
-# Ships the board header and defconfig so any user can drop them into an
-# upstream U-Boot tree and build.  See USAGE.md for quick-start instructions.
+# Reference: https://postmarketos.org/devicepkg
+# U-Boot board integration for Google Pixel 8 Pro (Husky).
 pkgname=u-boot-google-husky
-pkgdesc="U-Boot board config and defconfig for Google Pixel 8 Pro (husky)"
+pkgdesc="U-Boot board memory-map integration for Google Pixel 8 Pro (Husky)"
 pkgver=1
-pkgrel=0
+pkgrel=1
 url="https://github.com/u-boot/u-boot"
 license="GPL-2.0-only"
 arch="aarch64"
@@ -15,24 +13,41 @@ source="
 	husky.h
 	husky_defconfig
 	USAGE.md
+	husky.c
+	Kconfig
+	Makefile
+	0001-arm-add-google-husky-board.patch
 "
 
 package() {
-	# Board header -- copy to include/configs/husky.h inside a U-Boot tree
 	install -Dm644 "$srcdir/husky.h" \
 		"$pkgdir/usr/share/u-boot-google-husky/include/configs/husky.h"
 
-	# Kconfig defconfig -- copy to configs/husky_defconfig inside a U-Boot tree
 	install -Dm644 "$srcdir/husky_defconfig" \
 		"$pkgdir/usr/share/u-boot-google-husky/configs/husky_defconfig"
 
-	# Usage instructions
+	install -Dm644 "$srcdir/husky.c" \
+		"$pkgdir/usr/share/u-boot-google-husky/board/google/husky/husky.c"
+
+	install -Dm644 "$srcdir/Kconfig" \
+		"$pkgdir/usr/share/u-boot-google-husky/board/google/husky/Kconfig"
+
+	install -Dm644 "$srcdir/Makefile" \
+		"$pkgdir/usr/share/u-boot-google-husky/board/google/husky/Makefile"
+
+	install -Dm644 "$srcdir/0001-arm-add-google-husky-board.patch" \
+		"$pkgdir/usr/share/u-boot-google-husky/patches/0001-arm-add-google-husky-board.patch"
+
 	install -Dm644 "$srcdir/USAGE.md" \
 		"$pkgdir/usr/share/u-boot-google-husky/USAGE.md"
 }
 
 sha512sums="
-e6505a5c8a58b3fe478c7cb2e25d8ae54eace11577980ef80e827fd7bf31ddf4355dfefa77b9275f6f436c9bf3a960e677754bb9587540e8417ce8537d2434ed  husky.h
-c56427f7b0576a4e80c43b5a264589be77e725a3caca9f2463ec11afb7b30ef359ca567c649435a9f68966d63e434304acff13f8cb8218f76757018958b7f28e  husky_defconfig
-0d7c392533d048c2fe2b654e8732ec881219e14067372f9cb6e84c402878b0dd97f649926f836bb4dfaa2972c9bc65f01fe943df7e88caeeac2efd0a33ca7bca  USAGE.md
+4ab48f52f7fe93732dde450ba1747bfda43f6d7e669fbb80e9ed1aa580bc049bddaeadb0f96ae39b9c05d743df05932a3dfe781a0f6f28e92fab010b416d49d2  husky.h
+2f69b8dcf985aa0a4c518650221670491a096ebc0e362dfcbc397722b04434a7c2c0e2d2dfa8616746e80ddac441f66b7ebc34aa2f93ecfc6c24f964cc9c474b  husky_defconfig
+9b15f3e8a071db2071ed229692e6c9dd749b09faaf1665fafdd26cf0c0fbd329bd258de50d103e965aa7924297afc2df6a936c394acb61d55494fa92c9bc0fb2  USAGE.md
+cd6a065a41ac001f0997aa73217cf8aebfd745e7f604b669dfbd9e45dec42c6916a713980d5030be5e7471bdc39c68625c9c316fcf6e1aba284ea68c4e8a1d81  husky.c
+106fed12f3940ef3d78f6b184997af788323e71c3b396c0d3d6d12bf1f9e1ba20eb0c78a675b7bbd0a2c2f5a7f27c7eef20e8e7582c2d20763bc894f3888f93f  Kconfig
+9a569fdae17316aeb0b4722ae3c5eedf3f612aa006dd0316bfa755a68ed2cda7c7563ee01a0d5392deb825966680209727d40f2aa95c84562b1feb14d9fd0b4d  Makefile
+99b05261de418fc5c8712a72ddfd171054d947ea1b9488c3e893d203f9a6426fb2c18efa53c2391a7c936382544df410db5ed7397a4c7afc67cf62b119cd2c77  0001-arm-add-google-husky-board.patch
 "

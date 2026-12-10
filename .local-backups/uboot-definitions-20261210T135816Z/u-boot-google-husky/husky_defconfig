@@ -1,0 +1,46 @@
+# U-Boot defconfig for Google Pixel 8 Pro (Husky), Tensor G3 / Zuma.
+# Board integration files and Kconfig hook are installed by this package.
+
+CONFIG_ARM=y
+CONFIG_ARM64=y
+CONFIG_TARGET_HUSKY=y
+CONFIG_IDENT_STRING=" google-husky"
+
+# Canonical normalized DRAM map: two banks around the secure carve-out.
+CONFIG_NR_DRAM_BANKS=2
+CONFIG_TEXT_BASE=0x80200000
+CONFIG_SYS_LOAD_ADDR=0x80080000
+CONFIG_RELOC_ADDR_TOP=y
+
+# Board FDT memory fixup: pass the same two banks to the kernel.
+CONFIG_OF_CONTROL=y
+CONFIG_OF_LIBFDT=y
+CONFIG_OF_BOARD_SETUP=y
+CONFIG_CMD_FDT=y
+CONFIG_CMD_BOOTI=y
+
+# Console: Exynos UART address from the Husky hardware notes.
+CONFIG_DEBUG_UART=y
+CONFIG_DEBUG_UART_BASE=0x10870000
+CONFIG_DEBUG_UART_CLOCK=26000000
+CONFIG_BAUDRATE=115200
+
+# Boot flow scaffold; storage and boot-chain integration remain experimental.
+CONFIG_BOOTDELAY=2
+CONFIG_USE_BOOTCOMMAND=y
+CONFIG_BOOTCOMMAND="abootimg addr 0x80080000; bootm 0x80080000"
+CONFIG_ANDROID_BOOT_IMAGE=y
+CONFIG_CMD_ABOOTIMG=y
+CONFIG_ANDROID_BOOTLOADER=y
+
+# UFS/storage support is not yet implemented by this board package.
+CONFIG_MMC=y
+CONFIG_DM_MMC=y
+
+# Fastboot staging buffer is wholly inside usable bank 1.
+CONFIG_USB_GADGET=y
+CONFIG_USB_GADGET_DOWNLOAD=y
+CONFIG_FASTBOOT=y
+CONFIG_FASTBOOT_USB_DEV=0
+CONFIG_USB_FASTBOOT_BUF_ADDR=0x93000000
+CONFIG_USB_FASTBOOT_BUF_SIZE=0x10000000

@@ -1,0 +1,26 @@
+diff --git a/arch/arm/Kconfig b/arch/arm/Kconfig
+index 93a0c663043..110ed0c180b 100644
+--- a/arch/arm/Kconfig
++++ b/arch/arm/Kconfig
+@@ -1620,6 +1620,13 @@ config TARGET_NBXV3
+ 	  Support for the Free Mobile Nodebox v3 CPU Module, an LX2160A
+ 	  based platform.
+ 
++config TARGET_HUSKY
++	bool "Google Pixel 8 Pro (Husky)"
++	select ARM64
++	select OF_CONTROL
++	select OF_LIBFDT
++	select OF_BOARD_SETUP
++
+ config TARGET_HIKEY
+ 	bool "Support HiKey 96boards Consumer Edition Platform"
+ 	select ARM64
+@@ -2521,6 +2528,7 @@ source "board/vscom/baltos/Kconfig"
+ source "board/phytium/durian/Kconfig"
+ source "board/phytium/pomelo/Kconfig"
+ source "board/phytium/pe2201/Kconfig"
++source "board/google/husky/Kconfig"
+ source "board/xen/xenguest_arm64/Kconfig"
+ 
+ source "arch/arm/Kconfig.debug"

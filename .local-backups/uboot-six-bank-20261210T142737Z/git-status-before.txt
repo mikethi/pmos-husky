@@ -1,0 +1,16 @@
+ M README.md
+ M bare-metal-zuma.dts
+ M u-boot-google-husky/APKBUILD
+ M u-boot-google-husky/USAGE.md
+ M u-boot-google-husky/husky.h
+ M u-boot-google-husky/husky_defconfig
+ M uboothusky.cfg
+?? .local-backups/
+?? docs/
+?? target-choice-backup-20261207T150209Z/
+?? target-choice-finish-20261207T150321Z.txt
+?? target-choice-repair-20261207T150209Z.txt
+?? u-boot-google-husky/0001-arm-add-google-husky-board.patch
+?? u-boot-google-husky/Kconfig
+?? u-boot-google-husky/Makefile
+?? u-boot-google-husky/husky.c

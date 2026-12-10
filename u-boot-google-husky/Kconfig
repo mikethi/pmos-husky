@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-2.0+
+config TARGET_HUSKY
+bool "Google Pixel 8 Pro (Husky)"
+select ARM64
+select OF_CONTROL
+select OF_LIBFDT
+select OF_BOARD_SETUP
+
+if TARGET_HUSKY
+
+config SYS_BOARD
+default "husky"
+
+config SYS_VENDOR
+default "google"
+
+config SYS_CONFIG_NAME
+default "husky"
+
+endif

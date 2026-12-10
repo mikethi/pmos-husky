@@ -1,50 +1,86 @@
-# Using u-boot-google-husky with U-Boot source
+# Husky U-Boot board integration
 
-These files let you build U-Boot for the **Google Pixel 8 Pro (husky)**
-against any recent upstream U-Boot tree.
+This package provides a board-specific memory-map implementation for the
+Google Pixel 8 Pro (Husky), Tensor G3 / Zuma.
 
-## Files
+## Included files
 
-| File | U-Boot destination | Purpose |
-|------|--------------------|---------|
-| `husky.h` | `include/configs/husky.h` | Board config header (addresses, memory map, boot command) |
-| `husky_defconfig` | `configs/husky_defconfig` | Kconfig defconfig for `make husky_defconfig` |
+| File | Destination | Purpose |
+|---|---|---|
+| `husky.h` | `include/configs/husky.h` | Board constants and boot command |
+| `husky_defconfig` | `configs/husky_defconfig` | U-Boot target configuration |
+| `husky.c` | `board/google/husky/husky.c` | DRAM bank setup and kernel FDT fixup |
+| `Kconfig` | `board/google/husky/Kconfig` | Board target and vendor configuration |
+| `Makefile` | `board/google/husky/Makefile` | Board object selection |
+| `0001-arm-add-google-husky-board.patch` | upstream `arch/arm/Kconfig` patch | Registers the board Kconfig |
 
-## Quick-start
+## Memory map
+
+The repository's canonical normalized hardware description is
+`bare-metal-zuma.dts`. It describes 2 GiB beginning at `0x80000000`.
+
+| Region | Start | Size | End |
+|---|---:|---:|---:|
+| Usable DRAM bank 0 | `0x80000000` | `0x08800000` (136 MiB) | `0x88800000` |
+| Secure/firmware carve-out | `0x88800000` | `0x0A000000` (160 MiB) | `0x92800000` |
+| Usable DRAM bank 1 | `0x92800000` | `0x6D800000` (1752 MiB) | `0x100000000` |
+
+Total usable RAM reported to U-Boot: 1888 MiB.
+
+The 160 MiB carve-out size is the arithmetic interval between the documented
+base and endpoint. The exact ABL runtime size has not yet been independently
+confirmed. Do not treat this arithmetic as proof that the whole interval is
+one indivisible TZ reservation.
+
+The existing ECT reservation at `0x90000000` lies inside the excluded
+interval. It remains represented in the DTS reserved-memory node.
+
+## Apply to an upstream U-Boot source tree
+
+From the root of an upstream U-Boot checkout:
 
 ```sh
-# 1. Clone U-Boot upstream
-git clone https://github.com/u-boot/u-boot.git
-cd u-boot
+mkdir -p board/google/husky
 
-# 2. Drop in the Husky board files
-cp /usr/share/u-boot-google-husky/include/configs/husky.h  include/configs/husky.h
-cp /usr/share/u-boot-google-husky/configs/husky_defconfig   configs/husky_defconfig
+cp /usr/share/u-boot-google-husky/include/configs/husky.h \
+   include/configs/husky.h
 
-# 3. Configure and build
-make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- husky_defconfig
-make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- all
+cp /usr/share/u-boot-google-husky/configs/husky_defconfig \
+   configs/husky_defconfig
 
-# 4. The resulting u-boot.bin can be staged for boot experiments
-#    on the Pixel 8 Pro (Tensor G3 / Zuma SoC).
+cp /usr/share/u-boot-google-husky/board/google/husky/* \
+   board/google/husky/
+
+patch -p1 < \
+   /usr/share/u-boot-google-husky/patches/0001-arm-add-google-husky-board.patch
+
+make CROSS_COMPILE=aarch64-linux-gnu- husky_defconfig
+make CROSS_COMPILE=aarch64-linux-gnu- -j"$(nproc)"
 ```
 
-## Memory map reference
+The build requires the normal U-Boot host dependencies and an AArch64
+cross-compiler. The patch is intended for the upstream `arch/arm/Kconfig`
+layout inspected when this package was prepared; verify patch applicability
+against the exact U-Boot revision being built.
 
-| Region | Base | Notes |
-|--------|------|-------|
-| DRAM bank 0 | `0x80000000` | 8 GB, confirmed in pbl/bl31 |
-| DRAM bank 1 | `0x880000000` | Tensor G3 maps second bank at 34 GB |
-| Secure DRAM | `0x88800000` -- `0x92200000` | ~154 MB TZ/BL31/GSA carve-out |
-| U-Boot text | `0x80200000` | Above carve-outs |
-| Kernel load | `0x80080000` | `text_offset` from Android boot format |
-| DTB load | `0x81000000` | |
-| Initrd load | `0x84000000` | |
-| UFS host | `0x13200000` | `/dev/block/platform/13200000.ufs` |
-| UART (console) | `0x10870000` | `earlycon=exynos4210` |
+## What this implementation does
 
-## Status
+- Reports two usable DRAM banks to U-Boot.
+- Excludes `0x88800000-0x92800000` from U-Boot's ordinary DRAM banks.
+- Enables relocation to the topmost usable bank.
+- Fixes the kernel FDT `/memory` node to expose the same two banks.
+- Moves the Fastboot staging buffer to `0x93000000`, wholly within bank 1.
 
-Full SoC bring-up (clock, pinmux, UFS, display) is in progress.
-The defconfig and header here represent the known-good address map
-derived from stock firmware artifacts (pbl, bl2, bl31, abl).
+## What it does not do
+
+This is a memory-map and handoff implementation, not complete Husky hardware
+bring-up. `dram_init()` assumes an earlier boot stage has already initialized
+the LPDDR controller and made the canonical 2 GiB address range usable.
+
+It does not implement Tensor G3 LPDDR training, clock/power initialization,
+UART driver support, UFS initialization, USB controller bring-up, or a
+verified Android boot chain. A successful compile is not evidence that the
+binary can boot on physical hardware.
+
+Do not flash or install an experimental build without separate validation
+of the firmware handoff, runtime DRAM map, and rollback/boot-chain constraints.
